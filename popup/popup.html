@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>WordPulse</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <div class="app" style="width:400px">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><strong style="font-size:13px">W#</strong></div>
+        <div><h1>WordPulse</h1><span class="sub" id="srcLbl">Active Page / Selection</span></div>
+      </div>
+      <button class="btn" id="reanalyzeBtn" type="button" style="padding:5px 10px;font-size:11px">Re-analyze Page</button>
+    </header>
+
+    <section class="card col" style="gap:8px">
+      <div class="grid4 tabular">
+        <div class="stat"><strong id="wCnt">0</strong><span>Words</span></div>
+        <div class="stat"><strong id="cCnt">0</strong><span>Characters</span></div>
+        <div class="stat"><strong id="rTime">0s</strong><span id="rLbl">Read (225 wpm)</span></div>
+        <div class="stat"><strong id="sTime">0s</strong><span>Speak (135 wpm)</span></div>
+      </div>
+      <div class="row-wrap tabular" style="justify-content:space-between;font-size:11px;color:var(--muted);padding-top:2px;">
+        <span>Sentences: <strong id="sentCnt" style="color:var(--text)">0</strong></span>
+        <span>Paragraphs: <strong id="paraCnt" style="color:var(--text)">0</strong></span>
+        <span>No-space: <strong id="cNoSpCnt" style="color:var(--text)">0</strong></span>
+        <span>Unique: <strong id="uniqCnt" style="color:var(--text)">0</strong></span>
+      </div>
+      <div class="row" style="font-size:11.5px;border-top:1px solid var(--border);padding-top:6px;">
+        <span style="color:var(--muted)">Readability</span>
+        <span class="pill accent tabular" id="readGrade">—</span>
+      </div>
+    </section>
+
+    <section class="card col">
+      <span class="section-label">Top Repeated Keywords</span>
+      <div class="row-wrap" id="kwChips"></div>
+    </section>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Live Scratch-Counter (Saved Locally)</span>
+        <button class="btn btn-ghost" id="clearScratchBtn" type="button" style="padding:2px 8px;font-size:11px">Clear</button>
+      </div>
+      <textarea class="input" id="scratch" rows="3" placeholder="Paste text here to test X (280), LinkedIn (210), Bluesky (300), Threads (500)..."></textarea>
+      <div class="col tabular" id="limRow" style="gap:6px"></div>
+    </section>
+
+    <section class="card col" style="gap:8px">
+      <div class="row" style="font-size:12px">
+        <span>Floating selection pill on pages</span>
+        <label class="switch"><input type="checkbox" id="pillToggle"><span class="slider"></span></label>
+      </div>
+      <div class="col" style="gap:3px">
+        <div class="row" style="font-size:12px"><span>Reading Speed (WPM)</span><span class="pill tabular" id="wpmVal">225 wpm</span></div>
+        <input type="range" id="wpmRange" min="150" max="400" step="5" value="225">
+      </div>
+      <button class="btn" id="resetAllBtn" type="button">Reset Settings &amp; Clear Scratchpad</button>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
