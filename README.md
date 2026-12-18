@@ -6,6 +6,16 @@
 
 ![WordPulse Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Selection & Page Counter | 2. Platform Limit Pills |
+| :---: | :---: |
+| ![1. Selection & Page Counter](docs/01-overview.png)<br>_Instant word, character, sentence, paragraph, and reading-time count._ | ![2. Platform Limit Pills](docs/02-action.png)<br>_Real-time X, LinkedIn, SEO Meta, and Title character budget indicators._ |
+
+| 3. Top Keywords & Density | 4. Scratchpad & Reset All |
+| :---: | :---: |
+| ![3. Top Keywords & Density](docs/03-controls.png)<br>_Analyzes readability grade and repeated keyword frequencies._ | ![4. Scratchpad & Reset All](docs/04-result.png)<br>_Clear draft metrics cleanly or re-scan active page selection._ |
+
 ## Overview
 Instant word count, readability grade, platform character progress bars, reading/speaking time, and Unicode keyword density. Built using `Toolbar Action Popup, Content Script Page Integration, Background Service Worker` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -56,6 +66,10 @@ content/
   selection_pill.js
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
